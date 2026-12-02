@@ -13,7 +13,9 @@ function roleLabel(role) {
 function buildGroupedSelect(selectEl, speciesList) {
   selectEl.innerHTML = "";
   for (const role of ROLE_ORDER) {
-    const group = speciesList.filter(s => s.role === role);
+    const group = speciesList
+      .filter(s => s.role === role)
+      .sort((a, b) => a.common.localeCompare(b.common, "en", { sensitivity: "base" }));
     if (group.length === 0) continue;
     const optgroup = document.createElement("optgroup");
     optgroup.label = roleLabel(role);
