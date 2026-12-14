@@ -16,6 +16,7 @@
     <button class="tab-btn" data-tab="trends">Trophic Role Trends (1993-2099)</button>
     <button class="tab-btn" data-tab="affinity">Biogeographic Affinity</button>
     <button class="tab-btn" data-tab="alltrends">All Species Trends</button>
+    <button class="tab-btn" data-tab="depth">Summer Habitat by Depth</button>
     <button class="tab-btn" data-tab="methods">Methods: Envelope Model Curves</button>
   </nav>
 
@@ -126,6 +127,23 @@
       (CC BY 3.0), round goby by Nathan Jay Baker (CC BY 4.0).</p>
     </section>
 
+    <section id="tab-depth" class="tab-panel">
+      <div class="info-box">
+        <p><strong>Where summer habitat is lost: by seafloor depth.</strong> For each species, the maps show mean summer (June-September)
+        habitat suitability per ~2 km grid cell in the reference period 1993-2022 and under SSP5-8.5 in 2070-2099. Each cell's value is the
+        best suitability anywhere in its water column (at the seafloor for bottom-dwelling species). Grey cells lie deeper than the
+        species' depth range and are left out of all means.</p>
+        <p>The profile shows mean suitability over all cells with the same seafloor depth (one point per model depth level down to 50 m;
+        50-100 m and &gt; 100 m grouped below the dashed line); shading and bars show the loss (orange) or gain (blue).
+        Dotted lines at 5 m and 25 m mark the depths at which the climate projections give the change; between these depths and the
+        seafloor the change was interpolated linearly, so read the profiles in broad depth bands. Atlantic cod and shore crab are shown in the manuscript (Fig. 7).</p>
+      </div>
+      <label for="depth-species">Species:</label>
+      <select id="depth-species"></select>
+      <span id="depth-badge" class="role-badge"></span>
+      <img id="depth-img" class="result-img future-img" alt="Summer habitat suitability maps and depth profile">
+    </section>
+
     <section id="tab-methods" class="tab-panel">
       <div class="info-box">
         <p><strong>What the envelope model does.</strong> Every species has a range of water conditions it can live in, taken
@@ -203,6 +221,7 @@
   </footer>
 
   <script src="data/species.js?v=6"></script>
-  <script src="app.js?v=11"></script>
+  <script src="data/depth_species.js?v=1"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>

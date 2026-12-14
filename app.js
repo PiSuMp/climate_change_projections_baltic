@@ -76,4 +76,25 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   futSelect.addEventListener("change", updateFuture);
   if (futSelect.options.length > 0) updateFuture();
+  // ---- summer habitat by depth tab (2026-12-14): one panel per species, flat alphabetical list ----
+  const depSelect = document.getElementById("depth-species");
+  const depBadge = document.getElementById("depth-badge");
+  const depImg = document.getElementById("depth-img");
+  const depSpecies = (window.DEPTH_SPECIES || []).slice()
+    .sort((a, b) => a.common.localeCompare(b.common, "en", { sensitivity: "base" }));
+  for (const sp of depSpecies) {
+    const opt = document.createElement("option");
+    opt.value = sp.prefix;
+    opt.textContent = sp.common;
+    depSelect.appendChild(opt);
+  }
+  function updateDepth() {
+    const sp = depSpecies.find(s => s.prefix === depSelect.value);
+    if (!sp) return;
+    setBadge(depBadge, sp.prefix, depSpecies);
+    depImg.src = `assets/depth_profiles/${sp.prefix}.png?v=1`;
+    depImg.alt = `Summer habitat suitability maps and depth profile for ${sp.common}`;
+  }
+  depSelect.addEventListener("change", updateDepth);
+  if (depSpecies.length > 0) updateDepth();
 });
