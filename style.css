@@ -64,6 +64,7 @@ nav.tabs {
 .side-col-secondary { flex: 2 1 300px; }
 .side-col-half { flex: 1 1 420px; }
 .future-img { max-width: 1500px; }
+.depth-img { max-width: 1100px; }
 .trends-img { max-width: 1300px; }
 .heatmap-img { max-width: 900px; }
 .affinity-img { max-width: 1000px; }

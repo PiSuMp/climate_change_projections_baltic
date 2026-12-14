@@ -80,19 +80,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const depSelect = document.getElementById("depth-species");
   const depBadge = document.getElementById("depth-badge");
   const depImg = document.getElementById("depth-img");
-  const depSpecies = (window.DEPTH_SPECIES || []).slice()
-    .sort((a, b) => a.common.localeCompare(b.common, "en", { sensitivity: "base" }));
-  for (const sp of depSpecies) {
-    const opt = document.createElement("option");
-    opt.value = sp.prefix;
-    opt.textContent = sp.common;
-    depSelect.appendChild(opt);
-  }
+  // grouped by trophic level, alphabetical within each group (user 2026-12-14)
+  const depSpecies = window.DEPTH_SPECIES || [];
+  buildGroupedSelect(depSelect, depSpecies);
   function updateDepth() {
     const sp = depSpecies.find(s => s.prefix === depSelect.value);
     if (!sp) return;
     setBadge(depBadge, sp.prefix, depSpecies);
-    depImg.src = `assets/depth_profiles/${sp.prefix}.png?v=1`;
+    depImg.src = `assets/depth_profiles/${sp.prefix}.png?v=2`;
     depImg.alt = `Summer habitat suitability maps and depth profile for ${sp.common}`;
   }
   depSelect.addEventListener("change", updateDepth);
