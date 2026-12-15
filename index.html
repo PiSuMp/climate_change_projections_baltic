@@ -203,10 +203,28 @@
         seafloor only. The maps show monthly scores; seasonal values are means over December-March (winter) and June-September (summer).</p>
         <p><strong>What the model does not include.</strong> The ranges describe where species have been found (their realised niche), not
         laboratory physiology. Food, seabed type, fishing and species interactions are not part of the score.</p>
+      </div>
+
+      <div class="info-box">
+        <p><strong>Which variable drives the change?</strong> To see how much temperature, salinity and oxygen each contribute,
+        the model was rerun with every combination of early (1993-1995) and recent (2023-2025) temperature, salinity and oxygen
+        conditions, and the change in suitability was split among the three variables (Shapley decomposition, so the three parts add up
+        to the total change). For the five most-caught large predators and mesopredators, <strong>temperature</strong> explained 94% of the
+        change over the whole year and 90% in summer; salinity explained 3% and 9%, and <strong>oxygen less than 3%</strong>.
+        Oxygen matters little partly because the ocean reanalysis tends to overestimate oxygen near the seafloor and rarely reproduces
+        low-oxygen (hypoxic) conditions, so oxygen limits are seldom reached in the model.</p>
+      </div>
+      <img class="result-img methods-img" src="assets/methods/driver_attribution_top10.png?v=1" alt="Contribution of temperature, salinity and oxygen to the change in habitat suitability, top five species per trophic level">
+      <p class="caption">Contribution of temperature (red), salinity (light blue) and oxygen (green) to the observed change in mean habitat suitability
+      (0-1 scale) between 1993-1995 and 2023-2025, whole year (left) and summer (June-September, right), for the five most-caught large predators (navy)
+      and mesopredators (gold), ordered by survey catch. Diamonds = total change.</p>
+
+      <div class="info-box">
         <p class="refs">References: Claireaux G, Chabot D (2016) J Fish Biol 88: 232-251, doi:10.1111/jfb.12833 &middot;
         Deutsch CA et al. (2008) PNAS 105: 6668-6672, doi:10.1073/pnas.0709472105 &middot;
         Ern R et al. (2023) Physiology, doi:10.1152/physiol.00027.2022 &middot;
-        Garcia HE, Gordon LI (1992) Limnol Oceanogr 37: 1307-1312, doi:10.4319/lo.1992.37.6.1307.</p>
+        Garcia HE, Gordon LI (1992) Limnol Oceanogr 37: 1307-1312, doi:10.4319/lo.1992.37.6.1307 &middot;
+        Spruch L et al. (2025) Quality information document, Baltic Sea biogeochemistry reanalysis (CMEMS-BAL-QUID-003-012), Copernicus Marine Service.</p>
       </div>
     </section>
   </main>
